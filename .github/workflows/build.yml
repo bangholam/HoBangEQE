@@ -1,0 +1,46 @@
+name: Build HoBang EQE (.deb)
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-14
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Theos and dependencies
+        run: |
+          brew install ldid xz dpkg
+          git clone --recursive https://github.com/theos/theos.git "$HOME/theos"
+          echo "THEOS=$HOME/theos" >> $GITHUB_ENV
+          chmod +x layout/DEBIAN/postinst layout/DEBIAN/postrm
+
+      - name: Link iOS SDK from Xcode
+        run: |
+          mkdir -p "$THEOS/sdks"
+          SDK_PATH="$(xcrun --sdk iphoneos --show-sdk-path)"
+          ln -s "$SDK_PATH" "$THEOS/sdks/$(basename "$SDK_PATH")"
+
+      - name: Build Rootless package (iphoneos-arm64)
+        run: |
+          make clean
+          make package THEOS_PACKAGE_SCHEME=rootless FINALPACKAGE=1
+          mkdir -p dist
+          cp packages/*.deb dist/HoBangEQE_1.0.0_rootless_arm64.deb
+
+      - name: Build Rootful package (iphoneos-arm)
+        run: |
+          make clean
+          make package FINALPACKAGE=1
+          cp packages/*.deb dist/HoBangEQE_1.0.0_rootful_arm.deb
+
+      - name: Upload .deb artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: HoBangEQE-debs
+          path: dist/*.deb

@@ -1,0 +1,23 @@
+#!/bin/sh
+
+PREF_DIR="/var/mobile/Library/Preferences"
+PREF_FILE="$PREF_DIR/com.holambang.hobangeqe.json"
+
+mkdir -p "$PREF_DIR"
+if [ -f "$PREF_FILE" ]; then
+    chmod 644 "$PREF_FILE" || true
+fi
+
+# Restart audio daemons so the equalizer tweak attaches cleanly
+killall -9 mediaserverd audiomxd 2>/dev/null || true
+
+# Refresh icon cache on jailbreaks that support uicache
+if command -v uicache >/dev/null 2>&1; then
+    if [ -d "/var/jb/Applications/HoBangEQE.app" ]; then
+        uicache -p /var/jb/Applications/HoBangEQE.app || true
+    elif [ -d "/Applications/HoBangEQE.app" ]; then
+        uicache -p /Applications/HoBangEQE.app || true
+    fi
+fi
+
+exit 0

@@ -1,0 +1,10 @@
+Package: com.holambang.hobangeqe
+Name: HoBang EQE
+Version: 1.0.0
+Architecture: iphoneos-arm
+Description: Bộ chỉnh âm thanh Parametric EQ 10 băng tần toàn hệ thống với giao diện hiện đại, hỗ trợ song ngữ Việt - Anh.
+Maintainer: Hồ Lâm Bằng
+Author: Hồ Lâm Bằng
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000)
+Conflicts: com.r333d.eqe
