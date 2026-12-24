@@ -9,7 +9,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "HoBang EQE v1.0.11"
+          "title": "HoBang EQE v1.0.12"
         },
         {
           "class": "DepictionMarkdownView",
@@ -23,7 +23,7 @@
       "views": [
         {
           "class": "DepictionSubheaderView",
-          "title": "v1.0.11"
+          "title": "v1.0.12"
         },
         {
           "class": "DepictionMarkdownView",
