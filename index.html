@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HoBang EQE — Tải .deb &amp; Kho Sileo chính thức</title>
+  <link rel="icon" type="image/png" href="CydiaIcon.png" />
+  <link rel="apple-touch-icon" href="CydiaIcon.png" />
+  <style>
+    :root {
+      --bg: #070a12;
+      --card: #111827;
+      --border: #1f2937;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --emerald: #059669;
+      --blue: #2563eb;
+      --purple: #7c3aed;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #0c262b, var(--bg) 60%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 28px 16px 48px;
+    }
+    .wrap { width: 100%; max-width: 680px; }
+    .hero { text-align: center; margin-bottom: 24px; }
+    .badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(0, 229, 163, 0.14);
+      border: 1px solid rgba(0, 229, 163, 0.4);
+      color: #6ee7b7;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+    h1 { font-size: 38px; margin: 12px 0 8px; letter-spacing: -0.5px; }
+    .sub { color: var(--muted); font-size: 15px; margin: 0; }
+    .card {
+      background: rgba(17, 24, 39, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .card h2 { margin: 0 0 8px; font-size: 18px; display: flex; align-items: center; gap: 8px; }
+    .card p { margin: 0 0 14px; color: var(--muted); font-size: 14px; line-height: 1.5; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    a.btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 18px;
+      border-radius: 12px;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      transition: transform .12s ease, opacity .12s ease;
+    }
+    a.btn:hover { opacity: 0.92; transform: translateY(-1px); }
+    .btn-emerald { background: var(--emerald); }
+    .btn-blue { background: var(--blue); }
+    .btn-purple { background: var(--purple); }
+    .btn-dark { background: #1e293b; border: 1px solid #334155; }
+    .meta {
+      margin-top: 12px;
+      font-size: 12px;
+      color: #94a3b8;
+      background: #0b1120;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      padding: 10px 12px;
+      word-break: break-all;
+    }
+    footer { text-align: center; color: #64748b; font-size: 12px; margin-top: 22px; }
+    footer a { color: #6ee7b7; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <img src="CydiaIcon.png" alt="Logo HoBang EQE" style="width:76px;height:76px;border-radius:19px;margin-bottom:12px;filter:drop-shadow(0 8px 20px rgba(0,0,0,0.45));" />
+      <div><span class="badge">AUTO-UPDATE CI/CD • PARAMETRIC EQ 10-BAND</span></div>
+      <h1>HoBang EQE</h1>
+      <p class="sub">Tác giả: Hồ Lâm Bằng • Âm thanh chuẩn Studio cho iOS Jailbreak</p>
+    </div>
+
+    <div class="card">
+      <h2>🎧 HoBang EQE cho iOS Jailbreak (Qua Sileo)</h2>
+      <p>Thêm nguồn Sileo 1 lần để tự nhận cập nhật mỗi khi bạn sửa code trên GitHub, hoặc tải trực tiếp file <code>.deb</code> mới nhất:</p>
+      <div class="btn-row">
+        <a class="btn btn-purple" href="sileo://source/https://bangholam.github.io/HoBangEQE/">Thêm vào Sileo (1 chạm)</a>
+        <a class="btn btn-emerald" href="https://github.com/bangholam/HoBangEQE/releases/latest/download/HoBangEQE_iOS_Rootless_Sileo.deb">Tải .deb Rootless (iOS 15–18)</a>
+        <a class="btn btn-blue" href="https://github.com/bangholam/HoBangEQE/releases/latest/download/HoBangEQE_iOS_Rootful_Sileo.deb">Tải .deb Rootful (iOS 13–14)</a>
+      </div>
+      <div class="meta">Nguồn Sileo Repo: <strong>https://bangholam.github.io/HoBangEQE/</strong></div>
+      <div class="meta" id="release-meta">Đang kiểm tra bản phát hành mới nhất...</div>
+    </div>
+
+    <div class="card">
+      <h2>📦 Tất cả bản phát hành trên GitHub</h2>
+      <p>Mỗi lần bạn chỉnh sửa mã nguồn và commit lên nhánh <code>main</code>, hệ thống tự động biên dịch lại cả 2 gói Rootless &amp; Rootful và cập nhật bản mới nhất.</p>
+      <div class="btn-row">
+        <a class="btn btn-dark" href="https://github.com/bangholam/HoBangEQE/releases/latest">Mở trang Releases mới nhất</a>
+        <a class="btn btn-dark" href="https://github.com/bangholam/HoBangEQE">Xem mã nguồn trên GitHub</a>
+      </div>
+    </div>
+
+    <footer>
+      HoBang EQE by Hồ Lâm Bằng • <a href="https://github.com/bangholam/HoBangEQE">github.com/bangholam/HoBangEQE</a>
+    </footer>
+  </div>
+
+  <script>
+    fetch('https://api.github.com/repos/bangholam/HoBangEQE/releases/latest')
+      .then(r => r.json())
+      .then(data => {
+        const el = document.getElementById('release-meta');
+        if (data && data.assets && data.assets.length > 0) {
+          const dt = new Date(data.published_at || data.created_at).toLocaleString('vi-VN');
+          el.textContent = 'Bản mới nhất: ' + (data.name || 'latest') + ' • Cập nhật lúc: ' + dt;
+        } else {
+          el.textContent = 'Bản mới nhất luôn sẵn sàng tại GitHub Releases.';
+        }
+      })
+      .catch(() => {
+        document.getElementById('release-meta').textContent = 'Bản mới nhất luôn sẵn sàng tại GitHub Releases.';
+      });
+  </script>
+</body>
+</html>

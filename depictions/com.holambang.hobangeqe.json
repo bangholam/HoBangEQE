@@ -1,0 +1,36 @@
+{
+  "minVersion": "0.1",
+  "headerImage": "",
+  "tintColor": "#00E5A3",
+  "tabs": [
+    {
+      "tabname": "Giới thiệu",
+      "class": "DepictionStackView",
+      "views": [
+        {
+          "class": "DepictionHeaderView",
+          "title": "HoBang EQE v1.0.6"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "Phần mềm cân chỉnh âm thanh **Parametric EQ 10 băng tần** toàn hệ thống iOS bởi **Hồ Lâm Bằng**.\n\n- Biểu đồ đáp tuyến tần số trực tiếp thời gian thực.\n- 10 băng tần (32 Hz – 16 kHz) chỉnh được Tần số, Gain (±12 dB), Q-Factor, kiểu lọc (Peaking / Low Shelf / High Shelf).\n- Preamp + Bộ giới hạn chống rè (Soft Limiter).\n- 7 cấu hình mẫu + lưu/xóa cấu hình cá nhân.\n- Song ngữ **Tiếng Việt (mặc định)** & **Tiếng Anh**."
+        }
+      ]
+    },
+    {
+      "tabname": "Phiên bản",
+      "class": "DepictionStackView",
+      "views": [
+        {
+          "class": "DepictionSubheaderView",
+          "title": "v1.0.6"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- Tự động biên dịch & cập nhật liên tục từ mã nguồn GitHub.\n- Hỗ trợ cả **Rootless (iOS 15–18)** với chuẩn arm64e PAC DA và **Rootful (iOS 13–14)**."
+        }
+      ]
+    }
+  ],
+  "class": "DepictionTabView"
+}
