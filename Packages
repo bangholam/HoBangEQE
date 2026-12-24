@@ -1,15 +1,15 @@
 Package: com.holambang.hobangeqe
-Version: 1.0.13
+Version: 1.0.16
 Architecture: iphoneos-arm64
 Maintainer: Hồ Lâm Bằng
-Installed-Size: 1392
+Installed-Size: 1440
 Depends: mobilesubstrate (>= 0.9.5000)
 Conflicts: com.r333d.eqe
 Filename: debs/HoBangEQE_iOS_Rootless_Sileo.deb
-Size: 429488
-MD5sum: 09d3edbd2a01ce5e8b15d5d33afdceac
-SHA1: 15193e58d11d90b14f335bbf2e523cc57b6674cd
-SHA256: 2fb73095211a847d0969c2a937f5ad1208963cac3e1670b363f5a458a61b7882
+Size: 442972
+MD5sum: 14f0bc44cbbdaa07f6501083cbedabf7
+SHA1: 15f07c2a5576ab71599a51e06bade5858b71d235
+SHA256: fb425019047eaa0190d101b5fc74d74669d7ca1efbe15e3ae3fcc79403de36a4
 Section: Tweaks
 Description: Bộ chỉnh âm thanh Parametric EQ 10 băng tần toàn hệ thống với giao diện hiện đại, hỗ trợ song ngữ Việt - Anh.
 Author: Hồ Lâm Bằng
@@ -18,17 +18,36 @@ Name: HoBang EQE
 Sileodepiction: https://bangholam.github.io/HoBangEQE/depictions/com.holambang.hobangeqe.json
 
 Package: com.holambang.hobangeqe
-Version: 1.0.13
+Version: 1.0.16
+Architecture: iphoneos-arm64e
+Maintainer: Hồ Lâm Bằng
+Installed-Size: 1440
+Depends: mobilesubstrate (>= 0.9.5000)
+Conflicts: com.r333d.eqe
+Filename: debs/HoBangEQE_iOS_RootHide_Sileo.deb
+Size: 442528
+MD5sum: 60f3b059af83ca9689c31744c4585145
+SHA1: 110b94567b4ba544c14da4a4dfee79dbfa20e9fb
+SHA256: 9a92092fb6ac44d9d0170da5dc10fb523637a80638ff855318c6c58970a83704
+Section: Tweaks
+Description: Bộ chỉnh âm thanh Parametric EQ 10 băng tần toàn hệ thống với giao diện hiện đại, hỗ trợ song ngữ Việt - Anh.
+Author: Hồ Lâm Bằng
+Icon: https://bangholam.github.io/HoBangEQE/CydiaIcon.png
+Name: HoBang EQE
+Sileodepiction: https://bangholam.github.io/HoBangEQE/depictions/com.holambang.hobangeqe.json
+
+Package: com.holambang.hobangeqe
+Version: 1.0.16
 Architecture: iphoneos-arm
 Maintainer: Hồ Lâm Bằng
-Installed-Size: 816
+Installed-Size: 1392
 Depends: mobilesubstrate (>= 0.9.5000)
 Conflicts: com.r333d.eqe
 Filename: debs/HoBangEQE_iOS_Rootful_Sileo.deb
-Size: 365526
-MD5sum: d6f12f89b431769943c6357679fc7ff8
-SHA1: c3a3f801399dd866979727025e54df31bd7465ce
-SHA256: d77ab4e40c2f88c1d3c393fa431e2b9c30de36912cc54442bc5dca5a27488859
+Size: 446368
+MD5sum: 7780070daf9c601c6d1703f755592d47
+SHA1: f2d501964fffea2d6bf5e2c7e3b7316ffb2fb5f1
+SHA256: bfc046862eb7ffa41c34b69f20de2f2ea9442631342cd2857791c89caa619fba
 Section: Tweaks
 Description: Bộ chỉnh âm thanh Parametric EQ 10 băng tần toàn hệ thống với giao diện hiện đại, hỗ trợ song ngữ Việt - Anh.
 Author: Hồ Lâm Bằng

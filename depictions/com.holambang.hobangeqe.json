@@ -9,7 +9,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "HoBang EQE v1.0.13"
+          "title": "HoBang EQE v1.0.16"
         },
         {
           "class": "DepictionMarkdownView",
@@ -23,11 +23,11 @@
       "views": [
         {
           "class": "DepictionSubheaderView",
-          "title": "v1.0.13"
+          "title": "v1.0.16"
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "- Tự động biên dịch & cập nhật liên tục từ mã nguồn GitHub.\n- Hỗ trợ cả **Rootless (iOS 15–18)** với chuẩn arm64e PAC DA và **Rootful (iOS 13–14)**."
+          "markdown": "- Tự động biên dịch & cập nhật liên tục từ mã nguồn GitHub.\n- Hỗ trợ đầy đủ **Rootless (iOS 15–18+)**, **RootHide (Dopamine RootHide / Serotonin)** và **Rootful (iOS 12–16, cả arm64 & arm64e)**.\n- Tương thích iPhone & iPad, tự nhận diện đường dẫn Jailbreak và hiển thị trạng thái DSP trực tiếp."
         }
       ]
     }
