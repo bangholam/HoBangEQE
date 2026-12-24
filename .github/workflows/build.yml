@@ -5,26 +5,24 @@ on:
     branches: [ main, master ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install Theos and dependencies
-        run: |
-          brew install ldid xz dpkg
-          git clone --recursive https://github.com/theos/theos.git "$HOME/theos"
-          echo "THEOS=$HOME/theos" >> $GITHUB_ENV
-          chmod +x layout/DEBIAN/postinst layout/DEBIAN/postrm
+      - name: Setup Theos & Linux iOS Toolchain
+        uses: Randomblock1/theos-action@v1
+        with:
+          theos-dir: ${{ runner.temp }}/theos
 
-      - name: Link iOS SDK from Xcode
-        run: |
-          mkdir -p "$THEOS/sdks"
-          SDK_PATH="$(xcrun --sdk iphoneos --show-sdk-path)"
-          ln -s "$SDK_PATH" "$THEOS/sdks/$(basename "$SDK_PATH")"
+      - name: Set script permissions
+        run: chmod +x layout/DEBIAN/postinst layout/DEBIAN/postrm
 
       - name: Build Rootless package (iphoneos-arm64)
         run: |
@@ -44,3 +42,15 @@ jobs:
         with:
           name: HoBangEQE-debs
           path: dist/*.deb
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view v1.0.0 >/dev/null 2>&1; then
+            gh release upload v1.0.0 dist/*.deb --clobber
+          else
+            gh release create v1.0.0 dist/*.deb \
+              --title "HoBang EQE v1.0.0" \
+              --notes "HoBang EQE v1.0.0 bởi Hồ Lâm Bằng - Tải bản Rootless (iOS 15+) hoặc Rootful (iOS 14 trở xuống) để cài qua Sileo."
+          fi
