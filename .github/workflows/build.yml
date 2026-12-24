@@ -27,15 +27,17 @@ jobs:
       - name: Build Rootless package (iphoneos-arm64)
         run: |
           make clean
+          rm -rf packages
           make package THEOS_PACKAGE_SCHEME=rootless FINALPACKAGE=1
           mkdir -p dist
-          cp packages/*.deb dist/HoBangEQE_1.0.0_rootless_arm64.deb
+          cp packages/*_iphoneos-arm64.deb dist/HoBangEQE_1.0.0_rootless_arm64.deb
 
       - name: Build Rootful package (iphoneos-arm)
         run: |
           make clean
+          rm -rf packages
           make package FINALPACKAGE=1
-          cp packages/*.deb dist/HoBangEQE_1.0.0_rootful_arm.deb
+          cp packages/*_iphoneos-arm.deb dist/HoBangEQE_1.0.0_rootful_arm.deb
 
       - name: Upload .deb artifacts
         uses: actions/upload-artifact@v4
