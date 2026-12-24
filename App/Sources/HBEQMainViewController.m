@@ -941,11 +941,13 @@ static inline double HBEQClamp(double v, double lo, double hi) {
     [self.restartDaemonButton setTitle:HBEQStr(@"restart_daemon") forState:UIControlStateNormal];
 
     self.aboutSectionLabel.text = HBEQStr(@"about_section");
+    NSString *appVer = [[NSBundle mainBundle] objectForInfoDictionaryKey:@"CFBundleShortVersionString"] ?: @"1.0.0";
     self.aboutDetailsLabel.text = [NSString stringWithFormat:
-        @"%@: HoBang EQE\n%@: Hồ Lâm Bằng\n%@: 1.0.0\n%@: com.holambang.hobangeqe",
+        @"%@: HoBang EQE\n%@: Hồ Lâm Bằng\n%@: %@\n%@: com.holambang.hobangeqe",
         HBEQStr(@"about_app"),
         HBEQStr(@"about_author"),
         HBEQStr(@"about_version"),
+        appVer,
         HBEQStr(@"about_pkg")];
 
     [self syncUIFromStore];

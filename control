@@ -8,3 +8,5 @@ Author: Hồ Lâm Bằng
 Section: Tweaks
 Depends: mobilesubstrate (>= 0.9.5000)
 Conflicts: com.r333d.eqe
+Icon: https://bangholam.github.io/HoBangEQE/CydiaIcon.png
+SileoDepiction: https://bangholam.github.io/HoBangEQE/depictions/com.holambang.hobangeqe.json

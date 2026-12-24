@@ -1,58 +1,130 @@
-name: Build HoBang EQE (.deb)
+name: Build HoBang EQE (.deb + Sileo Auto-Update Repo)
 
 on:
   push:
+    branches: [ main, master ]
+  pull_request:
     branches: [ main, master ]
   workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: hobang-eqe-publish
+  cancel-in-progress: false
+
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
 
     steps:
-      - name: Checkout repository
+      - name: Checkout HoBangEQE
         uses: actions/checkout@v4
 
-      - name: Setup Theos & Linux iOS Toolchain
-        uses: Randomblock1/theos-action@v1
-        with:
-          theos-dir: ${{ runner.temp }}/theos
-
-      - name: Set script permissions
-        run: chmod +x layout/DEBIAN/postinst layout/DEBIAN/postrm
-
-      - name: Build Rootless package (iphoneos-arm64)
+      - name: Compute auto-increment version
         run: |
-          make clean
-          rm -rf packages
-          make package THEOS_PACKAGE_SCHEME=rootless FINALPACKAGE=1
-          mkdir -p dist
-          cp packages/*_iphoneos-arm64.deb dist/HoBangEQE_1.0.0_rootless_arm64.deb
+          VER="1.0.${GITHUB_RUN_NUMBER}"
+          echo "HOBANG_EQE_VERSION=${VER}" >> $GITHUB_ENV
+          echo "Building HoBang EQE v${VER}"
 
-      - name: Build Rootful package (iphoneos-arm)
+      - name: Install build dependencies + LLVM Clang 21
         run: |
-          make clean
-          rm -rf packages
-          make package FINALPACKAGE=1
-          cp packages/*_iphoneos-arm.deb dist/HoBangEQE_1.0.0_rootful_arm.deb
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential ca-certificates curl gnupg git unzip zip perl fakeroot rsync \
+            dpkg-dev xz-utils apt-utils zstd python3 libz3-dev libxml2 libncurses6
 
-      - name: Upload .deb artifacts
-        uses: actions/upload-artifact@v4
-        with:
-          name: HoBangEQE-debs
-          path: dist/*.deb
+          curl -fsSL https://apt.llvm.org/llvm-snapshot.gpg.key | sudo gpg --dearmor -o /usr/share/keyrings/llvm-archive-keyring.gpg
+          echo "deb [signed-by=/usr/share/keyrings/llvm-archive-keyring.gpg] http://apt.llvm.org/noble/ llvm-toolchain-noble-21 main" \
+            | sudo tee /etc/apt/sources.list.d/llvm-21.list
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends clang-21
 
-      - name: Publish GitHub Release
+      - name: Install Theos + Clang 21 + ld64 956.6 + Procursus ldid
+        env:
+          CI: true
+          THEOS: /home/runner/theos
+        run: |
+          git clone --recursive --depth 1 https://github.com/theos/theos.git "$THEOS"
+          mkdir -p "$THEOS/sdks" "$THEOS/bin" "$THEOS/toolchain/linux/iphone" /tmp/tc_unpack
+
+          curl -fsSL "https://github.com/theos/sdks/releases/latest/download/iPhoneOS16.5.sdk.tar.xz" -o /tmp/sdk.tar.xz
+          tar -xf /tmp/sdk.tar.xz -C "$THEOS/sdks/"
+          rm -f /tmp/sdk.tar.xz
+
+          curl -fsSL "https://github.com/L1ghtmann/llvm-project/releases/download/main-update_3-eabca92/iOSToolchain-x86_64.tar.xz" -o /tmp/toolchain.tar.xz
+          tar -xf /tmp/toolchain.tar.xz -C /tmp/tc_unpack
+          if [ -d /tmp/tc_unpack/bin ]; then
+            mv /tmp/tc_unpack/* "$THEOS/toolchain/linux/iphone/"
+          elif [ -d /tmp/tc_unpack/linux/iphone/bin ]; then
+            mv /tmp/tc_unpack/linux/iphone/* "$THEOS/toolchain/linux/iphone/"
+          else
+            BIN_DIR="$(find /tmp/tc_unpack -maxdepth 3 -name bin -type d | head -n 1)"
+            mv "$(dirname "$BIN_DIR")"/* "$THEOS/toolchain/linux/iphone/"
+          fi
+          rm -rf /tmp/tc_unpack /tmp/toolchain.tar.xz
+          rm -rf "$THEOS/toolchain/linux/iphone/include/c++"
+
+          curl -fsSL "https://github.com/ProcursusTeam/ldid/releases/download/v2.1.5-procursus8/ldid_linux_x86_64" -o "$THEOS/bin/ldid"
+          chmod +x "$THEOS/bin/ldid"
+          cp "$THEOS/bin/ldid" "$THEOS/toolchain/linux/iphone/bin/ldid"
+
+          rm -f "$THEOS/toolchain/linux/iphone/bin/clang" "$THEOS/toolchain/linux/iphone/bin/clang++"
+          cat <<'WRAP' > "$THEOS/toolchain/linux/iphone/bin/clang"
+          #!/usr/bin/env bash
+          exec /usr/bin/clang-21 -B /home/runner/theos/toolchain/linux/iphone/bin "$@"
+          WRAP
+          cat <<'WRAP' > "$THEOS/toolchain/linux/iphone/bin/clang++"
+          #!/usr/bin/env bash
+          exec /usr/bin/clang++-21 -B /home/runner/theos/toolchain/linux/iphone/bin "$@"
+          WRAP
+          chmod +x "$THEOS/toolchain/linux/iphone/bin/clang" "$THEOS/toolchain/linux/iphone/bin/clang++"
+
+          echo "THEOS=$THEOS" >> $GITHUB_ENV
+          echo "$THEOS/bin" >> $GITHUB_PATH
+          echo "$THEOS/toolchain/linux/iphone/bin" >> $GITHUB_PATH
+
+      - name: Build Rootless & Rootful .deb + Sileo Repo
+        run: |
+          chmod +x layout/DEBIAN/postinst layout/DEBIAN/postrm scripts/build_all.sh scripts/build_sileo_repo.sh
+          ./scripts/build_all.sh
+          ./scripts/build_sileo_repo.sh
+
+      - name: Publish .deb files to GitHub Release (latest)
+        if: github.event_name != 'pull_request'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if gh release view v1.0.0 >/dev/null 2>&1; then
-            gh release upload v1.0.0 dist/*.deb --clobber
-          else
-            gh release create v1.0.0 dist/*.deb \
-              --title "HoBang EQE v1.0.0" \
-              --notes "HoBang EQE v1.0.0 bởi Hồ Lâm Bằng - Tải bản Rootless (iOS 15+) hoặc Rootful (iOS 14 trở xuống) để cài qua Sileo."
+          gh release view latest >/dev/null 2>&1 || gh release create latest --title "HoBang EQE — Bản mới nhất (iOS Rootless & Rootful)" --notes "Tự động biên dịch liên tục từ mã nguồn GitHub."
+          gh release upload latest dist/*.deb --clobber
+
+      - name: Publish Sileo APT Repo to gh-pages
+        if: github.event_name != 'pull_request'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config --global user.name "HoBang Bot"
+          git config --global user.email "actions@github.com"
+          rm -rf /tmp/ghp && mkdir -p /tmp/ghp
+          if ! git clone --depth 1 --branch gh-pages "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" /tmp/ghp 2>/dev/null; then
+            cd /tmp/ghp && git init && git checkout -b gh-pages
+            git remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           fi
+          cd "${GITHUB_WORKSPACE}"
+          cp pages/index.html /tmp/ghp/index.html
+          touch /tmp/ghp/.nojekyll
+          rm -rf /tmp/ghp/debs /tmp/ghp/depictions
+          cp -R sileo-repo/* /tmp/ghp/
+          cd /tmp/ghp
+          git add -A
+          git diff --cached --quiet || (git commit -m "Update Sileo Repo v${HOBANG_EQE_VERSION}" && git push -u origin gh-pages)
+
+      - name: Upload .deb Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: HoBangEQE-Sileo-Debs
+          path: |
+            dist/*.deb
+            sileo-repo/**

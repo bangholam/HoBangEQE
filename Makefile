@@ -1,13 +1,15 @@
 THEOS_DEVICE_IP ?= localhost
 
-export TARGET := iphone:clang:latest:14.0
-
 ifeq ($(THEOS_PACKAGE_SCHEME),rootless)
+export TARGET := iphone:clang:16.5:15.0
 export ARCHS = arm64 arm64e
-export TARGET = iphone:clang:latest:15.0
 else
+export TARGET := iphone:clang:16.5:13.0
 export ARCHS = arm64
 endif
+
+export ADDITIONAL_CFLAGS += -Os -Wno-deprecated-declarations
+export ADDITIONAL_OBJCFLAGS += -Os -Wno-deprecated-declarations
 
 include $(THEOS)/makefiles/common.mk
 
