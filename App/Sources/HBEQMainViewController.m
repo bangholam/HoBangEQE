@@ -257,7 +257,6 @@ static inline double HBEQClamp(double v, double lo, double hi) {
     self.powerButton.translatesAutoresizingMaskIntoConstraints = NO;
     self.powerButton.titleLabel.font = [UIFont systemFontOfSize:12.0 weight:UIFontWeightBold];
     self.powerButton.layer.cornerRadius = 16.0;
-    self.powerButton.contentEdgeInsets = UIEdgeInsetsMake(7, 14, 7, 14);
     [self.powerButton addTarget:self action:@selector(toggleMasterPower) forControlEvents:UIControlEventTouchUpInside];
     [header addSubview:self.powerButton];
 
@@ -276,6 +275,7 @@ static inline double HBEQClamp(double v, double lo, double hi) {
 
         [self.powerButton.centerYAnchor constraintEqualToAnchor:header.centerYAnchor],
         [self.powerButton.trailingAnchor constraintEqualToAnchor:header.trailingAnchor],
+        [self.powerButton.widthAnchor constraintGreaterThanOrEqualToConstant:96.0],
         [self.powerButton.heightAnchor constraintEqualToConstant:32.0]
     ]];
 
@@ -384,7 +384,6 @@ static inline double HBEQClamp(double v, double lo, double hi) {
     [self.flatButton setTitleColor:[HBEQTheme secondaryAccentColor] forState:UIControlStateNormal];
     self.flatButton.backgroundColor = [HBEQTheme elevatedColor];
     self.flatButton.layer.cornerRadius = 10.0;
-    self.flatButton.contentEdgeInsets = UIEdgeInsetsMake(4, 10, 4, 10);
     [self.flatButton addTarget:self action:@selector(resetFlatTapped) forControlEvents:UIControlEventTouchUpInside];
     [preampCard addSubview:self.flatButton];
 
@@ -565,6 +564,8 @@ static inline double HBEQClamp(double v, double lo, double hi) {
 
         [self.flatButton.centerYAnchor constraintEqualToAnchor:self.preampTitleLabel.centerYAnchor],
         [self.flatButton.trailingAnchor constraintEqualToAnchor:preampCard.trailingAnchor constant:-12.0],
+        [self.flatButton.widthAnchor constraintGreaterThanOrEqualToConstant:84.0],
+        [self.flatButton.heightAnchor constraintEqualToConstant:28.0],
 
         [self.preampSlider.topAnchor constraintEqualToAnchor:self.preampTitleLabel.bottomAnchor constant:8.0],
         [self.preampSlider.leadingAnchor constraintEqualToAnchor:preampCard.leadingAnchor constant:14.0],
@@ -712,7 +713,6 @@ static inline double HBEQClamp(double v, double lo, double hi) {
     [tapArea setTitle:[preset localizedNameForLanguage:lang] forState:UIControlStateNormal];
     [tapArea setTitleColor:isActive ? [HBEQTheme accentColor] : [HBEQTheme textPrimaryColor] forState:UIControlStateNormal];
     tapArea.titleLabel.font = [UIFont systemFontOfSize:15.0 weight:isActive ? UIFontWeightBold : UIFontWeightSemibold];
-    tapArea.contentEdgeInsets = UIEdgeInsetsMake(14, 14, 14, 14);
     tapArea.accessibilityValue = preset.presetId;
     [tapArea addTarget:self action:@selector(presetCardTapped:) forControlEvents:UIControlEventTouchUpInside];
     [card addSubview:tapArea];
@@ -729,8 +729,9 @@ static inline double HBEQClamp(double v, double lo, double hi) {
 
         [NSLayoutConstraint activateConstraints:@[
             [tapArea.topAnchor constraintEqualToAnchor:card.topAnchor],
-            [tapArea.leadingAnchor constraintEqualToAnchor:card.leadingAnchor],
+            [tapArea.leadingAnchor constraintEqualToAnchor:card.leadingAnchor constant:14.0],
             [tapArea.bottomAnchor constraintEqualToAnchor:card.bottomAnchor],
+            [tapArea.heightAnchor constraintGreaterThanOrEqualToConstant:48.0],
             [delBtn.centerYAnchor constraintEqualToAnchor:card.centerYAnchor],
             [delBtn.trailingAnchor constraintEqualToAnchor:card.trailingAnchor constant:-14.0],
             [tapArea.trailingAnchor constraintEqualToAnchor:delBtn.leadingAnchor constant:-8.0]
@@ -738,9 +739,10 @@ static inline double HBEQClamp(double v, double lo, double hi) {
     } else {
         [NSLayoutConstraint activateConstraints:@[
             [tapArea.topAnchor constraintEqualToAnchor:card.topAnchor],
-            [tapArea.leadingAnchor constraintEqualToAnchor:card.leadingAnchor],
-            [tapArea.trailingAnchor constraintEqualToAnchor:card.trailingAnchor],
-            [tapArea.bottomAnchor constraintEqualToAnchor:card.bottomAnchor]
+            [tapArea.leadingAnchor constraintEqualToAnchor:card.leadingAnchor constant:14.0],
+            [tapArea.trailingAnchor constraintEqualToAnchor:card.trailingAnchor constant:-14.0],
+            [tapArea.bottomAnchor constraintEqualToAnchor:card.bottomAnchor],
+            [tapArea.heightAnchor constraintGreaterThanOrEqualToConstant:48.0]
         ]];
     }
     return card;
