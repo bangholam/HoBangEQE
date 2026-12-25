@@ -9,11 +9,11 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "HoBang EQE v1.0.28"
+          "title": "HoBang EQE v1.0.29"
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "Phần mềm cân chỉnh âm thanh **Parametric EQ đa băng tần** toàn hệ thống iOS bởi **Hồ Lâm Bằng**.\n\n- Biểu đồ đáp tuyến tần số trực tiếp thời gian thực.\n- Hỗ trợ chuẩn **10 băng tần** mặc định và **tùy biến thêm/xóa tần số tự do** (từ 1 đến 32 băng tần, hoặc chọn nhanh bộ 5 / 10 / 15 / 20 / 31 băng tần).\n- Chỉnh tự do Tần số (20 Hz – 20 kHz), Gain (±12 dB), Q-Factor, kiểu lọc (Peaking / Low Shelf / High Shelf).\n- Preamp + Bộ giới hạn chống rè (Soft Limiter).\n- 7 cấu hình mẫu + lưu/xóa cấu hình cá nhân.\n- Song ngữ **Tiếng Việt (mặc định)** & **Tiếng Anh**."
+          "markdown": "Phần mềm cân chỉnh âm thanh **Parametric EQ đa băng tần** toàn hệ thống iOS bởi **Hồ Lâm Bằng**.\n\n- Biểu đồ đáp tuyến tần số trực tiếp thời gian thực.\n- Hỗ trợ chuẩn **10 băng tần** mặc định và **tùy biến thêm/xóa tần số tự do** (1–32 băng tần, bộ 5 / 10 / 15 / 20 / 31 băng tần).\n- Nhập/Xuất EQ trực tiếp từ Văn bản / ChatGPT / AutoEQ / EqualizerAPO, nhập dB trực tiếp ngay trong Inspector.\n- Tách EQ **Loa Trái / Loa Phải (L/R)** độc lập, Cân bằng loa & Độ trễ loa (Time Alignment).\n- **Sạch âm Xe hơi (Car Clean Audio)**: Auto-Headroom (-0.8 dBFS), True-Peak Soft-Knee Limiter (-1.0 dBFS), cắt siêu trầm Sub-Sonic HPF, khử xào De-Hiss LPF & Noise Gate.\n- Lưu Preset an toàn 3 lớp chống mất/xóa nhầm + Song ngữ **Tiếng Việt (mặc định)** & **Tiếng Anh**."
         }
       ]
     },
@@ -23,11 +23,11 @@
       "views": [
         {
           "class": "DepictionSubheaderView",
-          "title": "v1.0.28"
+          "title": "v1.0.29"
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "- Tự động biên dịch & cập nhật liên tục từ mã nguồn GitHub.\n- Hỗ trợ đầy đủ **Rootless (iOS 15–18+)**, **RootHide (Dopamine RootHide / Serotonin)** và **Rootful (iOS 12–16, cả arm64 & arm64e)**.\n- Tương thích iPhone & iPad, tự nhận diện đường dẫn Jailbreak và hiển thị trạng thái DSP trực tiếp."
+          "markdown": "- Tối ưu DSP chống rè/xào Bluetooth & CarPlay: Soft-Knee Limiter liên tục mượt C1 (-1.0 dBFS), Auto-Headroom quét chính xác cả đỉnh Q hẹp, đồng bộ thread-safe khi đổi sample-rate.\n- Hoàn thiện Nhập/Xuất EQ Text/AI (fix dấu âm Preamp), nhập dB trực tiếp trong Inspector không ghi đè khi chuyển band/kéo fader, chống xóa nhầm Preset.\n- Hỗ trợ đầy đủ **Rootless (iOS 15–18+)**, **RootHide (Dopamine RootHide / Serotonin)** và **Rootful (iOS 12–16, cả arm64 & arm64e)**."
         }
       ]
     }

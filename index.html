@@ -125,8 +125,12 @@
       .then(data => {
         const el = document.getElementById('release-meta');
         if (data && data.assets && data.assets.length > 0) {
-          const dt = new Date(data.published_at || data.created_at).toLocaleString('vi-VN');
-          el.textContent = 'Bản mới nhất: ' + (data.name || 'latest') + ' • Cập nhật lúc: ' + dt;
+          const newestTs = data.assets.reduce((max, a) => {
+            const ts = Date.parse(a.updated_at || a.created_at || '');
+            return Number.isFinite(ts) && ts > max ? ts : max;
+          }, Date.parse(data.published_at || data.created_at || '') || 0);
+          const dt = newestTs > 0 ? new Date(newestTs).toLocaleString('vi-VN') : '';
+          el.textContent = 'Bản mới nhất: ' + (data.name || 'latest') + (dt ? (' • Cập nhật lúc: ' + dt) : '');
         } else {
           el.textContent = 'Bản mới nhất luôn sẵn sàng tại GitHub Releases.';
         }
