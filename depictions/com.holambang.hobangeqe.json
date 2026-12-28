@@ -9,11 +9,11 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "HoBang EQE v1.0.31"
+          "title": "HoBang EQE v1.0.32"
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "Phần mềm cân chỉnh âm thanh **Parametric EQ đa băng tần & DSP Studio** toàn hệ thống iOS bởi **Hồ Lâm Bằng**.\n\n- **Biểu đồ đáp tuyến trực tiếp + Phổ nhạc thời gian thực (Real-Time RTA 24 băng)** và thanh báo **Peak OUT / Auto-Headroom / Limiter GR**.\n- **Nâng cấp Âm thanh Pro (DSP Studio)**: Virtual Bass Hòa âm cho loa zin, Mở rộng sân khấu M/S, Gom Bass Mono (< 180 Hz), Nổi giọng hát Mid, Dynamic Loudness & Độ ấm Ampli Đèn.\n- **So sánh A/B cân bằng âm lượng (Loudness-Matched A/B)** 1 chạm không bị đánh lừa độ lớn.\n- Linh hoạt 1–32 băng tần, Nhập/Xuất EQ Text/AI, tách EQ L/R độc lập, Time Alignment, **Sạch âm Xe hơi** & lưu Preset an toàn 3 lớp."
+          "markdown": "Phần mềm cân chỉnh âm thanh **Parametric EQ đa băng tần & DSP Studio** toàn hệ thống iOS bởi **Hồ Lâm Bằng**.\n\n- **Biểu đồ đáp tuyến trực tiếp + Phổ nhạc thời gian thực (Real-Time RTA 24 băng)** và thanh báo **Peak OUT / Auto-Headroom / Limiter GR**.\n- **Nâng cấp Âm thanh Pro (DSP Studio)**: Virtual Bass Hòa âm kiểu MaxxBass cho loa zin, Mở rộng sân khấu M/S, Gom Bass Mono (< 180 Hz), Nổi giọng hát Mid, Dynamic Loudness, **Nén Đa Dải 3 băng (Soft Multiband Punch)** & Độ ấm Ampli Đèn.\n- **So sánh A/B cân bằng âm lượng (Loudness-Matched A/B)** 1 chạm cân cả EQ, Balance và Pro DSP không bị đánh lừa độ lớn.\n- Linh hoạt 1–32 băng tần, Nhập/Xuất EQ Text/AI, tách EQ L/R độc lập, Time Alignment, **Sạch âm Xe hơi** & lưu Preset an toàn 3 lớp."
         }
       ]
     },
@@ -23,11 +23,11 @@
       "views": [
         {
           "class": "DepictionSubheaderView",
-          "title": "v1.0.31"
+          "title": "v1.0.32"
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "- **MỚI**: Bộ DSP Studio (Nhóm 1): Virtual Bass Exciter, M/S Soundstage + Bass Mono-Maker (< 180 Hz) + Vocal Focus, Dynamic Loudness (Fletcher-Munson) & Analog Tube Warmth.\n- **MỚI**: Nút **So sánh A/B cân bằng âm lượng** chuyển tức thì không tiếng nổ tách giữa Âm gốc (=dB) và Đã chỉnh EQ.\n- **MỚI**: **Real-Time RTA 24 băng** phía sau đường cong EQ + thanh báo **Peak OUT / Auto-Headroom / Limiter GR** chạy qua shared-memory 0% hao pin khi đóng app.\n- Hỗ trợ đầy đủ **Rootless (iOS 15–18+)**, **RootHide (Dopamine RootHide / Serotonin)** và **Rootful (iOS 12–16, cả arm64 & arm64e)**."
+          "markdown": "- **MỚI**: **Nén Đa Dải 3 băng (Soft Multiband Punch <200 Hz / 200–3500 Hz / >3500 Hz)** làm dày lực trống, giữ giọng hát ổn định và tách chi tiết êm ái không ồn nền.\n- **NÂNG CẤP**: **Virtual Bass Hòa âm (MaxxBass-style)** tạo hài bậc 2 & 3 rõ lực hơn cho loa zin xe hơi (kể cả fallback mono).\n- **NÂNG CẤP**: **Loudness-Matched A/B** cân bằng độ lớn theo toàn dải 60 Hz–10 kHz, Balance L/R và mức tăng của toàn bộ Pro DSP.\n- **CẢI THIỆN**: **Real-Time RTA 24 băng & Meter** chuyển sang , thêm khóa chống tranh chấp đa luồng AudioUnit và tự gắn lại shared-memory ổn định hơn.\n- Hỗ trợ đầy đủ **Rootless (iOS 15–18+)**, **RootHide (Dopamine RootHide / Serotonin)** và **Rootful (iOS 12–16, cả arm64 & arm64e)**."
         }
       ]
     }
