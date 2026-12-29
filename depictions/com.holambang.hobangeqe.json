@@ -9,11 +9,11 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "HoBang EQE v1.0.32"
+          "title": "HoBang EQE v1.0.34"
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "Phần mềm cân chỉnh âm thanh **Parametric EQ đa băng tần & DSP Studio** toàn hệ thống iOS bởi **Hồ Lâm Bằng**.\n\n- **Biểu đồ đáp tuyến trực tiếp + Phổ nhạc thời gian thực (Real-Time RTA 24 băng)** và thanh báo **Peak OUT / Auto-Headroom / Limiter GR**.\n- **Nâng cấp Âm thanh Pro (DSP Studio)**: Virtual Bass Hòa âm kiểu MaxxBass cho loa zin, Mở rộng sân khấu M/S, Gom Bass Mono (< 180 Hz), Nổi giọng hát Mid, Dynamic Loudness, **Nén Đa Dải 3 băng (Soft Multiband Punch)** & Độ ấm Ampli Đèn.\n- **So sánh A/B cân bằng âm lượng (Loudness-Matched A/B)** 1 chạm cân cả EQ, Balance và Pro DSP không bị đánh lừa độ lớn.\n- Linh hoạt 1–32 băng tần, Nhập/Xuất EQ Text/AI, tách EQ L/R độc lập, Time Alignment, **Sạch âm Xe hơi** & lưu Preset an toàn 3 lớp."
+          "markdown": "Phần mềm cân chỉnh âm thanh **Parametric EQ đa băng tần, DSP Studio & Chống Ồn Ô Tô Thông Minh (Car VNC)** toàn hệ thống iOS bởi **Hồ Lâm Bằng**.\n\n- **Chống Ồn Ô Tô Thông Minh (Car VNC cho mọi loại xe)**: Tự động bù ồn theo tốc độ GPS + cảm biến độ nhám mặt đường (tự chống nhầm khi cầm máy), 4 hồ sơ loại xe (Phổ thông / Bán tải-Dầu / Xe điện / Tự đo cabin 3 giây), tự cắt đỉnh ù khoang & tự bật/tắt theo CarPlay/Bluetooth/AUX/USB.\n- **Biểu đồ đáp tuyến trực tiếp + Phổ nhạc thời gian thực (Real-Time RTA 24 băng)** và thanh báo **Peak OUT / Auto-Headroom / Limiter GR**.\n- **Nâng cấp Âm thanh Pro (DSP Studio)**: Virtual Bass Hòa âm kiểu MaxxBass, Mở rộng sân khấu M/S, Gom Bass Mono (< 180 Hz), Nổi giọng hát Mid, Dynamic Loudness, **Soft Multiband Punch 3 băng** & Độ ấm Ampli Đèn.\n- **So sánh A/B cân bằng âm lượng (Loudness-Matched A/B)** 1 chạm, 1–32 băng tần, Nhập/Xuất EQ Text/AI, tách EQ L/R độc lập, Time Alignment, **Sạch âm Xe hơi** & lưu Preset 3 lớp."
         }
       ]
     },
@@ -23,11 +23,11 @@
       "views": [
         {
           "class": "DepictionSubheaderView",
-          "title": "v1.0.32"
+          "title": "v1.0.34"
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "- **MỚI**: **Nén Đa Dải 3 băng (Soft Multiband Punch <200 Hz / 200–3500 Hz / >3500 Hz)** làm dày lực trống, giữ giọng hát ổn định và tách chi tiết êm ái không ồn nền.\n- **NÂNG CẤP**: **Virtual Bass Hòa âm (MaxxBass-style)** tạo hài bậc 2 & 3 rõ lực hơn cho loa zin xe hơi (kể cả fallback mono).\n- **NÂNG CẤP**: **Loudness-Matched A/B** cân bằng độ lớn theo toàn dải 60 Hz–10 kHz, Balance L/R và mức tăng của toàn bộ Pro DSP.\n- **CẢI THIỆN**: **Real-Time RTA 24 băng & Meter** chuyển sang , thêm khóa chống tranh chấp đa luồng AudioUnit và tự gắn lại shared-memory ổn định hơn.\n- Hỗ trợ đầy đủ **Rootless (iOS 15–18+)**, **RootHide (Dopamine RootHide / Serotonin)** và **Rootful (iOS 12–16, cả arm64 & arm64e)**."
+          "markdown": "- **MỚI**: **Chống Ồn Ô Tô Thông Minh (Car VNC Pro — dùng cho mọi loại xe)**: 5 chế độ (), 3 mức độ nhạy (), tự cắt đỉnh ù khoang, nâng giọng hát xuyên tiếng gió và nâng mượt đoạn nhạc nhỏ vượt sàn ồn lốp.\n- **MỚI**: **Đo tiếng ồn cabin 1 chạm trong 3 giây (Cabin Noise Snapshot)** — tự tạm dừng nhạc 3s, phân tích FFT 2048 điểm tìm đúng đỉnh ù & tỉ lệ Lốp/Gió của bất kỳ xe nào rồi tự phát nhạc tiếp, cộng thêm 3 hồ sơ nhanh (, , ).\n- **MỚI**: **Cảm biến độ nhám mặt đường (5–25 Hz)** tự chống nhầm khi cầm máy + **Tự bật khi kết nối ô tô** (hỗ trợ mọi CarPlay / Bluetooth / AUX / USB, cho phép gắn nhiều xe).\n- **TỐI ƯU**: Truyền hệ số bù GPS/Rung trực tiếp qua **RAM Shared-Memory** (0 ghi ổ cứng, 0 tiếng nổ tách, tự hạ êm khi rời xe/tắt app).\n- Hỗ trợ đầy đủ **Rootless (iOS 15–18+)**, **RootHide (Dopamine RootHide / Serotonin)** và **Rootful (iOS 12–16, cả arm64 & arm64e)**."
         }
       ]
     }
