@@ -9,7 +9,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "HoBang EQE v1.0.35"
+          "title": "HoBang EQE v1.0.36"
         },
         {
           "class": "DepictionMarkdownView",
@@ -23,11 +23,11 @@
       "views": [
         {
           "class": "DepictionSubheaderView",
-          "title": "v1.0.35"
+          "title": "v1.0.36"
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "- **MỚI**: **Chống Ồn Ô Tô Thông Minh (Car VNC Pro — dùng cho mọi loại xe)**: 5 chế độ (), 3 mức độ nhạy (), tự cắt đỉnh ù khoang, nâng giọng hát xuyên tiếng gió và nâng mượt đoạn nhạc nhỏ vượt sàn ồn lốp.\n- **MỚI**: **Đo tiếng ồn cabin 1 chạm trong 3 giây (Cabin Noise Snapshot)** — tự tạm dừng nhạc 3s, phân tích FFT 2048 điểm tìm đúng đỉnh ù & tỉ lệ Lốp/Gió của bất kỳ xe nào rồi tự phát nhạc tiếp, cộng thêm 3 hồ sơ nhanh (, , ).\n- **MỚI**: **Cảm biến độ nhám mặt đường (5–25 Hz)** tự chống nhầm khi cầm máy + **Tự bật khi kết nối ô tô** (hỗ trợ mọi CarPlay / Bluetooth / AUX / USB, tự đồng bộ cổng âm thanh định kỳ & tự đánh thức nền khi bắt đầu chuyến xe mới).\n- **TỐI ƯU**: Truyền hệ số bù GPS/Rung trực tiếp qua **RAM Shared-Memory** (0 ghi ổ cứng, 0 tiếng nổ tách, giữ nguyên trạng thái tạm nghỉ khi rời xe kể cả ở chế độ cố định) + tách độc lập hoàn toàn trạng thái đa kênh cho Multiband Punch & VNC.\n- Hỗ trợ đầy đủ **Rootless (iOS 15–18+)**, **RootHide (Dopamine RootHide / Serotonin)** và **Rootful (iOS 12–16, cả arm64 & arm64e)**."
+          "markdown": "- **MỚI**: **Tự động đổi Preset theo từng thiết bị âm thanh (Auto-Preset per Device)** — gắn Preset riêng cho CarPlay / Bluetooth ô tô / AirPods / Loa iPhone: lên xe tự nạp cấu hình xe (EQ + Delay + Car VNC), xuống xe tự trả về cấu hình tai nghe/loa phẳng (0 ms), không ghi đè chỉnh tay trên cùng thiết bị.\n- **MỚI**: **Cắt 2 đỉnh ù khoang (Dual Cabin Notch)** — đồng thời cắt đỉnh ù lốp/gầm (55–145 Hz) và đỉnh cộng hưởng cánh cửa/taplo (135–260 Hz) qua quét Welch FFT 3 giây độ chính xác ±0.1 Hz hoặc 3 hồ sơ xe sẵn có.\n- **MỚI**: **Chọn 3 thang tốc độ GPS phù hợp đường Việt Nam** (Phố VN 12–80 km/h · Chuẩn 12–115 km/h · Cao tốc 28–130 km/h).\n- Trọn bộ **Car VNC Pro cho mọi loại xe**, **DSP Studio** (Virtual Bass, M/S, Soft Multiband Punch, Dynamic Loudness, Tube Warmth), **Loudness-Matched A/B**, **Real-Time RTA 24 băng** & đầy đủ 3 bản **Rootless / RootHide / Rootful (arm64 + arm64e)**."
         }
       ]
     }
