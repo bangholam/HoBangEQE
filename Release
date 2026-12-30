@@ -1,33 +1,33 @@
 Origin: HoBang EQE
 Label: HoBang EQE
 Suite: stable
-Version: 1.0.38
+Version: 1.0.39
 Codename: ios
-Date: Wed, 30 Dec 2026 01:38:01 GMT
+Date: Wed, 30 Dec 2026 01:50:20 GMT
 Architectures: iphoneos-arm iphoneos-arm64 iphoneos-arm64e
 Components: main
 Description: HoBang EQE - Kho Sileo chính thức của Hồ Lâm Bằng
 MD5Sum:
- 540475f836b8ac98365a615cd921cf51             2332 Packages
- fd14b3f942634ab260a3543433cd86d4              974 Packages.bz2
- a42380bea5247d3edb7b69a57b91e15f              800 Packages.gz
- 72acb3e53eecf142dc879b4673685b2c              824 Packages.xz
- f51a4a47a15a1cdf28eae0f0b259e21a              781 Packages.zst
+ e201f9b67a526f7b6203ee6865252a70             2332 Packages
+ 6c97ecfa13c5f2dda8556796af9f52ba              979 Packages.bz2
+ bb3f5b134d0105bc5801246507d63fb3              797 Packages.gz
+ 4503d7152ce440e3584acdadbf77a4f0              820 Packages.xz
+ e14855460da96801d3a289ee905dba52              778 Packages.zst
 SHA1:
- e05972b437bab460c5cc9fb17d46c384382176bb             2332 Packages
- ed2d23ded65a39dbbb04316d92526851405169f5              974 Packages.bz2
- e1ba2d2b91bcf58d2e7e5bfa201471ef9e541326              800 Packages.gz
- 444fc3c0e027f886c8fd3959baef2d82b6ac399d              824 Packages.xz
- 92b9ffa82757e901a69c6fb6edff55abf1ca43c9              781 Packages.zst
+ f4b7a528da17661aa7c9d86a86303eea193e51ca             2332 Packages
+ 40e857d48de0b14f6982482f3884ea0fd2f63943              979 Packages.bz2
+ 118b5c1874a1fa430fe5cfd5da6b234a2e93943a              797 Packages.gz
+ 256db35e376e5d88bdbf09dec9406ca68b517545              820 Packages.xz
+ 6a0db562e9bdfab43998a7dd179cae1014617b02              778 Packages.zst
 SHA256:
- d11f716480c7e23df7bcc050c62ef268e926efb7d2ab2e012c1df4959861d661             2332 Packages
- c9a58f0fe19430c59cf26f29808d559f699dff3ce4a80c6cd875b73c037032eb              974 Packages.bz2
- 5b1c3791a4fad1d1399499217abc123928320acdc576e65baf9ead7e82cf7300              800 Packages.gz
- 437444e6ebaf1b6a95211893ed00345f63e19d16e8c3ba88173e9e4441ddda6a              824 Packages.xz
- 2fcf3298f8a23114ef9718cdd5790d7aa0592fbabf0c12ca44111c535dab0c86              781 Packages.zst
+ e72b6e4a067fb632a074a77d6f5cf9ce6bee73558387f77e50261046e3cfe336             2332 Packages
+ 61fa1d2c6b9ae0748c6ad0c9aaf8ab28e960b028d8b5983d7f208df9c6adf4e2              979 Packages.bz2
+ cb093a716868c24b4c19a2a34c48558e2cf1e19e2922a797bdb012f19dea6dbb              797 Packages.gz
+ a1631567a264d8e7c3221eebe5b68800aaeb1c43a7475c45b25d06876dc938fa              820 Packages.xz
+ 15be70c8e4d2ea7e1e93c468ff1d5d82e010bf65070a753036b03afd1d5a6571              778 Packages.zst
 SHA512:
- 00b0b74e74ddd6b51a949e231acb181da056e6a9dcd38c41699d24d29803d161a1563d9c95a185032c3b6bbb856ade10b894882014385603fa24547deef2d967             2332 Packages
- 5c7d77f1892a666ffd81a530e69c7e020feb916181191171e0edce20d76a7f89982d643ed814db377c288d5b5de9a119f4e0ac0c8c65f1b5952128aa0881a049              974 Packages.bz2
- 40e421e34f6725e483129991d736c416495a82520c77ebc9ed76e1b1d0532f60a6ea812a53a6bbbaaeffb07036d634fac58c6763f1f1754dc15e9129aa948c08              800 Packages.gz
- 6a333dd2ec34d6de058ec0842ec01f77468fe117ff4aa630cffd6a344205da4d7513836d6a7b2c4bc4a65082841b9984d379a3264a8b7db5f9a6e7a04335fa33              824 Packages.xz
- 7b87999809ffd2b8fb19fe1fdf02327325fbc67268b75973aa59ac48f1b39dcd5de6176dd14a8abef9331f54a6aab71a6d8058e2a9ef84308744bb8335257c34              781 Packages.zst
+ aead2aeb268a1aa28c0ea459945aef47d7642996be3ee49b98f6f6c02b830dbe14dfb4d2e5028ae9960b815c3941e1c1edb0b8d202138e0476b8dcc8654ef0c4             2332 Packages
+ 2b04f63608c752437b5e0d167ca1a03aa823417d947f30b233e4fbd3a9a1fb006292565d7c493fb190a9184915172be588473e9130756923b3d249ec07f8a8c7              979 Packages.bz2
+ 51324a24937652b66c1a4c5621d870d3d97bcedf4c39d5e3fab2cc4ff57689acd7a17e08b4b6643bde6df53062d7a75f3571e9c51e928eca77cc1e5730226991              797 Packages.gz
+ 839721fcbd31de13f39691bb34ce787e176c84a62ca441ae749953e7c568b3947de64cfc3f4eaeb3fc8d594cde69d3b2c46b87d9c093f7588504152421e87c40              820 Packages.xz
+ 4188180edfbd2b29ebd24ca94fa211c77f9fb4614d7d71d4593a4f18ccc231affdc854328759ca65bdb08949f2555ce7bdd2491805cf4582a22bc22b12734b05              778 Packages.zst
