@@ -1,15 +1,15 @@
 Package: com.holambang.hobangeqe
-Version: 1.0.43
+Version: 1.0.44
 Architecture: iphoneos-arm64
 Maintainer: Hồ Lâm Bằng
-Installed-Size: 2916
+Installed-Size: 3108
 Depends: mobilesubstrate (>= 0.9.5000)
 Conflicts: com.r333d.eqe
 Filename: debs/HoBangEQE_iOS_Rootless_Sileo.deb
-Size: 766412
-MD5sum: fbf8371d49a6eaabaa01587479920545
-SHA1: 5b13eed6ddd2712dd4396526821fb0c2cfe6cf01
-SHA256: 0be7050a049ce1cd24f13d2b317cee1165e13afbebadd92698ba37ea9ebb4936
+Size: 820712
+MD5sum: ca9909de3fbad8075cc1f0a52be8f2d4
+SHA1: 3262aa331a2cd3d8796ca27bb1360e7c26bd8198
+SHA256: 03139b0d4e1ad6311e20c4c95ec62c0b642c5447c13f553977a524eecee5e5af
 Section: Tweaks
 Description: Bộ chỉnh âm thanh Parametric EQ 10 băng tần toàn hệ thống với giao diện hiện đại, hỗ trợ song ngữ Việt - Anh.
 Author: Hồ Lâm Bằng
@@ -18,17 +18,17 @@ Name: HoBang EQE
 Sileodepiction: https://bangholam.github.io/HoBangEQE/depictions/com.holambang.hobangeqe.json
 
 Package: com.holambang.hobangeqe
-Version: 1.0.43
+Version: 1.0.44
 Architecture: iphoneos-arm64e
 Maintainer: Hồ Lâm Bằng
-Installed-Size: 2916
+Installed-Size: 3108
 Depends: mobilesubstrate (>= 0.9.5000)
 Conflicts: com.r333d.eqe
 Filename: debs/HoBangEQE_iOS_RootHide_Sileo.deb
-Size: 765276
-MD5sum: 696546284382043568e10e4a6570efc7
-SHA1: 475bbfcc0ab0b0589b89eda1c3f2ce1798fcc8a8
-SHA256: 910dfbbee6e5134f5c3f90a0e4df36069137033509c61f088a950788eacca03d
+Size: 818512
+MD5sum: 0537b24fcc0829515b970ee904ba713b
+SHA1: 3d98f24eec9cae1f460844fbda2bd4d7763b240e
+SHA256: b692352706df63c3dd756926d7ff3704a05c5c14f8471067a6dcc9543d447c8b
 Section: Tweaks
 Description: Bộ chỉnh âm thanh Parametric EQ 10 băng tần toàn hệ thống với giao diện hiện đại, hỗ trợ song ngữ Việt - Anh.
 Author: Hồ Lâm Bằng
@@ -37,17 +37,17 @@ Name: HoBang EQE
 Sileodepiction: https://bangholam.github.io/HoBangEQE/depictions/com.holambang.hobangeqe.json
 
 Package: com.holambang.hobangeqe
-Version: 1.0.43
+Version: 1.0.44
 Architecture: iphoneos-arm
 Maintainer: Hồ Lâm Bằng
-Installed-Size: 2868
+Installed-Size: 3124
 Depends: mobilesubstrate (>= 0.9.5000)
 Conflicts: com.r333d.eqe
 Filename: debs/HoBangEQE_iOS_Rootful_Sileo.deb
-Size: 779356
-MD5sum: 1c3cc6883a496d29e3ff1b59b43b8d34
-SHA1: 6c75f8192281d25402e1f86c6ffd71292339aec9
-SHA256: 8ea239461da533e95b77857ccc4977f15a53f306167e93dd93ca189b83639988
+Size: 831128
+MD5sum: 74d1fa632d680b8fa8ab95110c9bf8d8
+SHA1: 7fb92c02af94884da1539b1ac42167c8b5fe8ebf
+SHA256: 67df3bf8afb07b3a3e73bf0c0c0a19e6de12f62eaf5ebfcd31512367819864b6
 Section: Tweaks
 Description: Bộ chỉnh âm thanh Parametric EQ 10 băng tần toàn hệ thống với giao diện hiện đại, hỗ trợ song ngữ Việt - Anh.
 Author: Hồ Lâm Bằng
